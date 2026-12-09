@@ -16,6 +16,10 @@ export const docsUri = vscode.Uri.parse('https://johnpapa.github.io/vscode-peaco
 // represented in 0-1 range for tinycolor.setAlpha()
 export const inactiveElementAlpha = 0x99 / 0xff;
 
+// Command center box and hover box: tints of the title bar foreground
+export const commandCenterBackgroundAlpha = 0x1a / 0xff;
+export const commandCenterActiveBackgroundAlpha = 0x33 / 0xff;
+
 export const defaultAmountToDarkenLighten = 10;
 
 export const defaultSaturation = 0.5;

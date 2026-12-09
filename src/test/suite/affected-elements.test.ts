@@ -657,6 +657,23 @@ async function testsDoesNotSetColorCustomizationsForAffectedElements() {
     config[ColorSettings.titleBar_activeForeground],
   );
 
+  // The command center's remaining colors are tints of the title bar
+  // foreground, so the theme's colors never end up on a Peacock title bar.
+  const titleBarForeground = config[ColorSettings.titleBar_activeForeground];
+  assert.equal(config[ColorSettings.commandCenter_activeForeground], titleBarForeground);
+  assert.equal(
+    config[ColorSettings.commandCenter_inactiveForeground],
+    config[ColorSettings.titleBar_inactiveForeground],
+  );
+  assert.equal(
+    config[ColorSettings.commandCenter_background],
+    titleBarForeground && `${titleBarForeground}1a`,
+  );
+  assert.equal(
+    config[ColorSettings.commandCenter_activeBackground],
+    titleBarForeground && `${titleBarForeground}33`,
+  );
+
   // All others should not exist
   assert.ok(!config[ColorSettings.activityBar_background]);
   assert.ok(!config[ColorSettings.activityBar_foreground]);

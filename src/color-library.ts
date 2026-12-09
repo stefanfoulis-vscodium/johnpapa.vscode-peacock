@@ -55,6 +55,13 @@ export function getInactiveForegroundColorHex(backgroundColor = '') {
   return formatHex(foreground);
 }
 
+/** `color` with its alpha set to `alpha` (0-1). */
+export function getTranslucentColorHex(color = '', alpha = 1) {
+  const translucent = tinycolor(color);
+  translucent.setAlpha(alpha);
+  return formatHex(translucent);
+}
+
 export function getReadableAccentColorHex(backgroundColor = '', ratio = ReadabilityRatios.Text) {
   const background = tinycolor(backgroundColor);
 

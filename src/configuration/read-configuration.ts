@@ -19,6 +19,8 @@ import {
   ForegroundColors,
   defaultAmountToDarkenLighten,
   ColorSource,
+  commandCenterActiveBackgroundAlpha,
+  commandCenterBackgroundAlpha,
 } from '../models';
 import {
   getAdjustedColorHex,
@@ -28,6 +30,7 @@ import {
   getForegroundColorHex,
   getInactiveBackgroundColorHex,
   getInactiveForegroundColorHex,
+  getTranslucentColorHex,
 } from '../color-library';
 import { LiveShareSettings } from '../live-share';
 import { sortSettingsIndexer } from '../object-library';
@@ -346,6 +349,26 @@ function collectTitleBarSettings(backgroundHex: string, keepForegroundColor: boo
         titleBarStyle.inactiveForegroundHex;
       titleBarSettings[ColorSettings.commandCenter_border] = titleBarStyle.inactiveForegroundHex;
       titleBarSettings[ColorSettings.commandCenter_foreground] = foregroundHex;
+      // The command center sits on the title bar, but the theme colors its box,
+      // hover box and remaining text for the theme's own title bar. On a Peacock
+      // color of the opposite lightness that leaves text the same lightness as its
+      // box. Tints of the title bar foreground stay readable on any Peacock color.
+      titleBarSettings[ColorSettings.commandCenter_background] = getTranslucentColorHex(
+        foregroundHex,
+        commandCenterBackgroundAlpha,
+      );
+      titleBarSettings[ColorSettings.commandCenter_activeBackground] = getTranslucentColorHex(
+        foregroundHex,
+        commandCenterActiveBackgroundAlpha,
+      );
+      titleBarSettings[ColorSettings.commandCenter_activeForeground] = foregroundHex;
+      titleBarSettings[ColorSettings.commandCenter_inactiveForeground] =
+        titleBarStyle.inactiveForegroundHex;
+      titleBarSettings[ColorSettings.commandCenter_activeBorder] = foregroundHex;
+      titleBarSettings[ColorSettings.commandCenter_inactiveBorder] = getTranslucentColorHex(
+        foregroundHex,
+        commandCenterBackgroundAlpha,
+      );
     }
   }
   return titleBarSettings;
